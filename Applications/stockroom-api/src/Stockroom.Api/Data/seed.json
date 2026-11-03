@@ -1,0 +1,18 @@
+[
+  { "brand": "BELLA+CANVAS", "style": "3001", "color": "Red", "size": "S", "onHand": null, "needed": 0, "notes": "",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1251", "orderedAt": "2026-10-28" }] },
+  { "brand": "BELLA+CANVAS", "style": "3001", "color": "White", "size": "S", "onHand": null, "needed": 0, "notes": "",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1263", "orderedAt": "2026-10-28" }] },
+  { "brand": "BELLA+CANVAS", "style": "3001", "color": "White", "size": "M", "onHand": null, "needed": 0, "notes": "",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1255", "orderedAt": "2026-10-28" }] },
+  { "brand": "Gildan", "style": "3000B", "color": "White", "size": "S", "onHand": null, "needed": 0, "notes": "Youth; replaces M&O 4850",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1251", "orderedAt": "2026-10-28" }] },
+  { "brand": "Gildan", "style": "3000B", "color": "White", "size": "L", "onHand": null, "needed": 0, "notes": "Youth; replaces M&O 4850",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "INV-1262", "orderedAt": "2026-10-28" }] },
+  { "brand": "BELLA+CANVAS", "style": "3001T", "color": "White", "size": "4T", "onHand": null, "needed": 0, "notes": "Toddler",
+    "lots": [{ "qty": 2, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1257", "orderedAt": "2026-10-28" }] },
+  { "brand": "BELLA+CANVAS", "style": "6405", "color": "Natural", "size": "L", "onHand": null, "needed": 0, "notes": "Women's relaxed V-neck",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1257", "orderedAt": "2026-10-28" }] },
+  { "brand": "Gildan", "style": "3000", "color": "Black", "size": "S", "onHand": null, "needed": 0, "notes": "",
+    "lots": [{ "qty": 1, "supplier": "S&S", "ref": "77432390", "forOrder": "ORD-1135", "orderedAt": "2026-10-28" }] }
+]

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print gift cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Cinzel stands in for Trajan (the PSD's amount font); Questrial is the fallback when Century Gothic isn't installed. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Questrial&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap">
+<style>
+  @page { size: letter; margin: 0; }
+  :root { color-scheme: light; }
+  body { margin: 0; background: #e9ebe7; font-family: "IBM Plex Sans Condensed", Arial, sans-serif; color: #1c211d; }
+  .bar { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #d9ddd6; z-index: 1; }
+  .bar .grow { flex: 1 1 auto; font-size: 14px; color: #5d665f; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid #d9ddd6; background: #fff; padding: 7px 12px; }
+  button.primary { background: #1f6b3a; color: #fff; border-color: #1f6b3a; font-weight: 600; }
+  .pages { display: grid; justify-items: center; gap: 20px; padding: 20px 16px 60px; }
+  .page { width: min(8.5in, 100%); aspect-ratio: 8.5 / 11; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+  .page img { width: 100%; height: 100%; display: block; }
+  .msg { padding: 30px; text-align: center; color: #5d665f; }
+  @media print {
+    body { background: #fff; }
+    .bar, .msg { display: none; }
+    .pages { display: block; padding: 0; }
+    .page { width: 8.5in; height: 11in; box-shadow: none; break-after: page; }
+    .page:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="grow" id="info">Preparing…</span>
+  <button id="dl" disabled>Download PNG</button>
+  <button class="primary" id="print" disabled>Print</button>
+</div>
+<div class="pages" id="pages"></div>
+<script src="print.js"></script>
+</body>
+</html>

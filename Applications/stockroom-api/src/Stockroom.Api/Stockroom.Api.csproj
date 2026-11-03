@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>0ac8e065-47ad-49cf-b5b8-ad7892ddecb5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Data/seed.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="stockroom.db*" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

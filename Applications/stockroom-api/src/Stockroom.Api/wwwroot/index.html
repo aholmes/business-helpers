@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFWLA Stockroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <nav class="nav"><a href="/" aria-current="page">Stockroom</a><a href="/giftcards.html">Gift cards</a></nav>
+      <h1>BFWLA Stockroom</h1>
+      <div class="sub" id="status">Connecting…</div>
+    </div>
+    <div class="who"><span id="who" class="sub"></span><a href="/signout" class="sub" id="signout">Sign out</a><button class="primary" id="addBtn">+ Add item</button></div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="strip">
+    <button class="stat need" data-tab="need" aria-pressed="false"><span class="l">Need to order</span><span class="n" id="sNeed">–</span><span class="d" id="sNeedD">&nbsp;</span></button>
+    <button class="stat way" data-tab="way" aria-pressed="false"><span class="l">On the way</span><span class="n" id="sWay">–</span><span class="d" id="sWayD">&nbsp;</span></button>
+    <button class="stat ok" data-tab="all" aria-pressed="true"><span class="l">On the shelf</span><span class="n" id="sHave">–</span><span class="d" id="sHaveD">&nbsp;</span></button>
+  </div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search style, color, size, brand…" autocomplete="off">
+    <button class="tab" data-tab="all" aria-pressed="true">All</button>
+    <button class="tab" data-tab="need" aria-pressed="false">Need to order</button>
+    <button class="tab" data-tab="way" aria-pressed="false">On the way</button>
+  </div>
+
+  <div class="list" id="list">
+    <div class="empty">Loading your stockroom… Items you add appear here with their shelf count, what needs ordering, and what's on the way.</div>
+  </div>
+  <p class="note">Pulled from stock → <b>Need to order</b> → order placed → <b>On the way</b> → arrived → back <b>On the shelf</b>. Counts change only when you press a button.</p>
+</div>
+
+<div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

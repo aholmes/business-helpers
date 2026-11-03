@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFWLA Gift Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <nav class="nav"><a href="/">Stockroom</a><a href="/giftcards.html" aria-current="page">Gift cards</a></nav>
+      <h1>BFWLA Gift Cards</h1>
+      <div class="sub" id="status">Connecting…</div>
+    </div>
+    <div class="who"><span id="who" class="sub"></span><a href="/signout" class="sub">Sign out</a>
+      <button id="existingBtn">Add existing card</button><button class="primary" id="newBtn">+ New gift card</button></div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="lookup" aria-label="Look up a card">
+    <form id="lookupForm">
+      <input id="code" inputmode="numeric" autocomplete="off" placeholder="Card number (15 digits)" aria-label="Card number" maxlength="21">
+      <button class="primary" type="submit">Look up</button>
+    </form>
+    <div id="hit" hidden></div>
+  </section>
+
+  <div class="strip">
+    <button class="stat ok" data-tab="active" aria-pressed="false"><span class="l">Outstanding</span><span class="n" id="sOut">–</span><span class="d" id="sOutD">&nbsp;</span></button>
+    <button class="stat way" data-tab="all" aria-pressed="true"><span class="l">Issued</span><span class="n" id="sIss">–</span><span class="d" id="sIssD">&nbsp;</span></button>
+    <button class="stat need" data-tab="used" aria-pressed="false"><span class="l">Used up</span><span class="n" id="sUsed">–</span><span class="d" id="sUsedD">&nbsp;</span></button>
+  </div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, order #, notes, or part of a number…" autocomplete="off">
+    <button class="tab" data-tab="all" aria-pressed="true">All</button>
+    <button class="tab" data-tab="active" aria-pressed="false">Has balance</button>
+    <button class="tab" data-tab="used" aria-pressed="false">Used up</button>
+    <button class="tab" data-tab="void" aria-pressed="false">Void</button>
+  </div>
+
+  <div class="list" id="list"><div class="empty">Loading gift cards…</div></div>
+  <p class="note">Outstanding is what customers can still spend: the sum of balances on cards that aren't void. New numbers are 15 random digits; the last digit is a check digit, so a mistyped number is caught at lookup.</p>
+</div>
+
+<div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script src="giftcards.js"></script>
+</body>
+</html>
