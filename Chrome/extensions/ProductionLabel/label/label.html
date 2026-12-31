@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Production label</title>
+<link rel="stylesheet" href="label.css">
+</head>
+<body>
+<main>
+  <section class="form" aria-label="Label details">
+    <h1>Production label</h1>
+    <p id="source" class="muted"></p>
+    <label>Customer (Last, First)<input id="f-name" autocomplete="off"></label>
+    <label>Due date<input id="f-due" placeholder="mm/dd/yyyy" autocomplete="off"></label>
+    <label>Project name<input id="f-project" autocomplete="off"></label>
+    <p id="project-note" class="muted small"></p>
+    <label>Number<input id="f-number" inputmode="numeric" autocomplete="off"></label>
+    <div class="buttons">
+      <button id="print-both" type="button" hidden>Print label + invoice</button>
+      <button id="print" type="button">Print label</button>
+      <button id="reset" type="button" class="secondary">Reset from CoreBridge</button>
+    </div>
+    <p id="status" class="status" hidden></p>
+    <ul id="error" class="error" hidden></ul>
+    <p class="muted small tips"><b>Print label + invoice</b> sends both straight to the printers (needs the Big Frog Print helper). <b>Print label</b> (Ctrl+Enter) uses Chrome's print dialog: pick the label printer, paper 4 × 6 in, Margins <i>None</i>, Scale <i>Default</i>. Chrome remembers these.</p>
+  </section>
+  <section class="preview" aria-label="Label preview">
+    <svg id="label" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292.233 431.379" width="292.233pt" height="431.379pt">
+      <image href="bg.svg" x="0" y="0" width="292.233" height="431.379"/>
+      <text id="t-name" class="lt" x="17.578"></text>
+      <text id="t-due" class="lt" x="145.9" text-anchor="middle"></text>
+      <text id="t-project" class="lt" x="11.691"></text>
+      <text id="t-number" class="lt" x="29.153"></text>
+    </svg>
+  </section>
+</main>
+<script src="fit.js"></script>
+<script src="label.js"></script>
+</body>
+</html>

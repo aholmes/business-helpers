@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Big Frog Production Label",
+  "version": "1.2.0",
+  "description": "Prints the PRODUCTION LABEL and the invoice or estimate for the CoreBridge job you have open.",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open the production label for this CoreBridge job"
+  },
+  "commands": {
+    "print-both": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Print the label + invoice/estimate for the open CoreBridge job"
+    },
+    "open-label": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open the production label for the open CoreBridge job"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://evo.corebridge.net/*"
+      ],
+      "exclude_matches": [
+        "https://evo.corebridge.net/document-preview*"
+      ],
+      "js": [
+        "extract.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://evo.corebridge.net/document-preview*"
+      ],
+      "js": [
+        "docgrab-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://evo.corebridge.net/document-preview*"
+      ],
+      "js": [
+        "docgrab.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "host_permissions": [
+    "https://evo.corebridge.net/*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6oOG4m9YVD/yJwQ1iMo3GCl5ZG8L0VGFP9YvDutxf+ppMbUxlafeG6lpdtIjhcDw1xJsUEO17dfmwKs/a1FMplrbyf6zJypmSCLQMCti/09DJt6Uf4gBYrsMX/cfzCFTmNKeHtRy49ZQQU5T8a1XPJzW3Gw87ga/KxOumSntYBSiFDDAGWSmuoD7+1bVEuXlpJyC5+MtTHv6WjLmeDBbBaf2Vl/mhnkjRFsUkpSHaRqNuGCBovdcQ9FF3IhTmiWVOwSxPdCkQYRZrzxWabc+1ftxJ+G3TdPY1KdhvfapUd6UkIQnkWZnA7YP6Y2Sovyt7KymIZCtb8NLtKtN8cra/QIDAQAB"
+}
