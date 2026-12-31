@@ -4,6 +4,8 @@ A Tampermonkey userscript that keeps the CoreBridge Evo Order Search and Estimat
 
 ## Install
 
+The store's managed Chrome profiles get this automatically; see [Userscripts](../README.md). To install it by hand instead:
+
 1. In Tampermonkey, create a new script and paste in `corebridge-search-url.user.js`.
 2. In `chrome://extensions`, open Tampermonkey's **Details** and turn on **Allow User Scripts**. Without it the script shows as enabled but never runs.
 3. Reload any open Evo tabs.

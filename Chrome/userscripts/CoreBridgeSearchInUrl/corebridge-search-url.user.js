@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         CoreBridge Evo - Search in URL
 // @namespace    https://bfwla.store
-// @version      1.1.0
+// @version      1.2.0
 // @description  Keeps the Order Search and Estimate Search text in the query string, and runs the search when a page is loaded with one.
 // @match        https://evo.corebridge.net/*
 // @run-at       document-start
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/aholmes/business-helpers/main/Chrome/userscripts/CoreBridgeSearchInUrl/corebridge-search-url.user.js
+// @downloadURL  https://raw.githubusercontent.com/aholmes/business-helpers/main/Chrome/userscripts/CoreBridgeSearchInUrl/corebridge-search-url.user.js
 // ==/UserScript==
 
 // Matches the whole site because Evo is a single-page app: going from the

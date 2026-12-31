@@ -1,0 +1,12 @@
+{
+  "jsonImport": {
+    "Value": [
+      {
+        "hash": "1:2ef06285386c030d99dd8c44b5b90692d23a46b2fe4fdc1a2632501b9446899a",
+        "url": "https://raw.githubusercontent.com/aholmes/business-helpers/main/Chrome/userscripts/CoreBridgeSearchInUrl/corebridge-search-url.tm.json",
+        "haltOnError": false,
+        "installAsSystemScripts": false
+      }
+    ]
+  }
+}
