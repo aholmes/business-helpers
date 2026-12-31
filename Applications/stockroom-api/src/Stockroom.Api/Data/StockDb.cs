@@ -9,6 +9,7 @@ public class StockDb(DbContextOptions<StockDb> options) : DbContext(options)
     public DbSet<StockEvent> Events => Set<StockEvent>();
     public DbSet<GiftCard> GiftCards => Set<GiftCard>();
     public DbSet<GiftCardTxn> GiftCardTxns => Set<GiftCardTxn>();
+    public DbSet<BrandAlias> BrandAliases => Set<BrandAlias>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -60,6 +61,13 @@ public class StockDb(DbContextOptions<StockDb> options) : DbContext(options)
             e.Property(x => x.Note).HasMaxLength(300);
             e.Property(x => x.By).HasMaxLength(120);
             e.HasIndex(x => new { x.GiftCardId, x.At });
+        });
+        b.Entity<BrandAlias>(e =>
+        {
+            e.Property(x => x.Alias).HasMaxLength(80).IsRequired();
+            e.Property(x => x.AliasKey).HasMaxLength(80).IsRequired();
+            e.Property(x => x.Brand).HasMaxLength(80).IsRequired();
+            e.HasIndex(x => x.AliasKey).IsUnique();
         });
     }
 }

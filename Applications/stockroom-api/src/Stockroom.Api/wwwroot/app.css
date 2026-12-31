@@ -106,3 +106,114 @@ label input, label select, label textarea { font: inherit; font-size: 15px; text
 .inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
 .inline label { flex: 1 1 140px; }
 .sheet form { display: grid; gap: 12px; }
+
+/* stockroom tree: brand → style → color/size table (mirrors the order sheet's columns) */
+.tools .grow { flex: 1 1 auto; }
+.tree { display: grid; gap: 10px; }
+.tree details > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.tree details > summary::-webkit-details-marker { display: none; }
+.tree details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.chev { width: 0; height: 0; border-left: 6px solid var(--muted); border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .12s; flex: none; }
+details[open] > summary .chev { transform: rotate(90deg); }
+.gname { font-weight: 700; }
+.gmeta { color: var(--muted); font-size: 13px; flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.mono { font-family: var(--f-mono); }
+.faint { color: var(--muted); opacity: .7; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.brand { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.brand > summary { padding: 10px 12px; }
+.brand > summary .gname { font-size: 17px; }
+.styles { display: grid; gap: 6px; padding: 0 10px 10px 26px; }
+.model { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.model > summary { padding: 7px 10px; }
+.model > summary .gname { font-size: 15px; }
+.model[open] > summary { border-bottom: 1px solid var(--line); }
+.addhere { margin: 6px 10px 10px; }
+
+table.stock { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: var(--surface); }
+.stock th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.stock td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.stock .num { text-align: right; font-family: var(--f-mono); width: 92px; }
+.stock .size { font-weight: 600; width: 60px; }
+.stock tr.item.need td:first-child { box-shadow: inset 3px 0 0 var(--need); }
+.stock tr.item.way td:first-child { box-shadow: inset 3px 0 0 var(--way); }
+.stock .acts { text-align: right; white-space: nowrap; width: 1%; }
+.stock .acts button { margin-left: 4px; }
+.stock .color { font-weight: 500; }
+.itemnote { display: block; font-size: 12px; color: var(--muted); max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stock tr.lotrow td { padding: 0 10px 6px; border-bottom: 1px solid var(--line); }
+.stock tr.item:has(+ tr.lotrow) td { border-bottom: 0; }
+.stock tr.lotrow:has(+ tr.lotrow) td { border-bottom: 0; }
+
+/* phones: each table row becomes a small card, column names shown inline */
+@media (max-width: 640px) {
+  .styles { padding: 0 6px 8px 10px; }
+  .stock thead { display: none; }
+  .stock, .stock tbody, .stock tr, .stock td { display: block; width: auto; }
+  .stock tr.item { display: grid; grid-template-columns: 1fr auto auto auto; gap: 2px 10px; padding: 8px 10px; border-top: 1px solid var(--line); align-items: center; }
+  .stock tr.item td { padding: 0; border: 0; text-align: left; width: auto; }
+  .stock tr.item td:first-child, .stock tr.item.need td:first-child, .stock tr.item.way td:first-child { grid-column: 1 / -1; box-shadow: none; }
+  .stock tr.item.need { box-shadow: inset 3px 0 0 var(--need); }
+  .stock tr.item.way { box-shadow: inset 3px 0 0 var(--way); }
+  .stock tr.item td.num::before, .stock tr.item td.size::before { content: attr(data-l); display: block; font-family: var(--f-body); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .stock .acts { grid-column: 1 / -1; text-align: left; padding-top: 6px !important; }
+  .stock .acts button { margin: 0 4px 0 0; }
+  .stock tr.lotrow td { padding: 0 10px 8px; }
+}
+
+/* view switch */
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* grid view: colors × sizes */
+.gridwrap { overflow-x: auto; background: var(--surface); }
+table.sizegrid { border-collapse: separate; border-spacing: 4px; padding: 4px 6px; font-variant-numeric: tabular-nums; }
+.sizegrid th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: center; padding: 2px 4px; }
+.sizegrid th.cname { text-align: left; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--fg); padding-right: 12px; white-space: nowrap; }
+.sizegrid thead th.cname { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+.sizegrid td { padding: 0; }
+.cell { position: relative; width: 64px; height: 48px; padding: 4px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--f-mono); }
+.cell:hover { border-color: var(--fg); }
+.cell .have { font-size: 17px; font-weight: 600; line-height: 1; }
+.cell .badges { display: flex; gap: 3px; min-height: 14px; }
+.cell .b { font-size: 10px; line-height: 14px; padding: 0 5px; border-radius: 999px; }
+.cell .b.need { background: var(--need-soft); color: var(--need); }
+.cell .b.way { background: var(--way-soft); color: var(--way); }
+.cell.need { border-color: var(--need); box-shadow: inset 0 0 0 1px var(--need); }
+.cell.way { border-color: var(--way); }
+.cell .dot { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.cell.empty { border-style: dashed; background: transparent; color: var(--muted); font-family: var(--f-body); font-size: 16px; opacity: .55; }
+.cell.empty:hover { opacity: 1; }
+
+/* item panel (grid cell click) */
+.panelnums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.panelnums > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.panelnums .l { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.panelnums .n { font-family: var(--f-mono); font-size: 22px; font-weight: 600; }
+.panelnums .need .n { color: var(--need); } .panelnums .way .n { color: var(--way); }
+
+/* brand names dialog */
+.aliases { display: grid; gap: 6px; }
+.aliasrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+.chip .x { border: 0; background: transparent; padding: 0 6px; color: var(--muted); font-size: 15px; line-height: 1; }
+.chip .x:hover { color: var(--need); }
+
+/* garment color swatches */
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 7px; vertical-align: -2px; flex: none;
+  background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22); }
+.sw.heather { background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,.25) 1px, transparent 1.2px);
+  background-size: 4px 4px, 5px 5px; background-position: 0 0, 2px 2px; }
+.sw.unknown { background: repeating-linear-gradient(135deg, var(--bg) 0 3px, var(--line) 3px 6px); }
+.sheet h2 .sw { width: 16px; height: 16px; }
+/* grid cells carry their color as a band across the top; the cell keeps its normal border all round,
+   so the top edge shows even when the band is white */
+.cell.banded { box-shadow: inset 0 6px 0 var(--sw); padding-top: 9px; }
+.cell.banded.need { box-shadow: inset 0 6px 0 var(--sw), inset 0 0 0 1px var(--need); }
+.cell.banded.light::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: var(--line); }
+.cell.banded .dot { top: 11px; }

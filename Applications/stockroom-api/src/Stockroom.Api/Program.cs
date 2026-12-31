@@ -18,6 +18,9 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<StockDb>();
     await Schema.EnsureAsync(db);
     await Seed.RunAsync(db, Path.Combine(app.Environment.ContentRootPath, "Data", "seed.json"), app.Logger);
+    // Store every item under its brand's main name (B+C → Bella+Canvas), including items saved before an alias existed.
+    var renamed = await BrandNames.ApplyAsync(db);
+    if (renamed > 0) app.Logger.LogInformation("Renamed the brand on {Count} items to their main brand names.", renamed);
 }
 
 app.UseExceptionHandler();
@@ -45,7 +48,9 @@ app.UseAuthorization();
 app.MapAuthEndpoints();
 app.MapItemEndpoints();
 app.MapGiftCardEndpoints();
+app.MapBrandEndpoints();
 
 app.Run();
 
 public partial class Program { }
+

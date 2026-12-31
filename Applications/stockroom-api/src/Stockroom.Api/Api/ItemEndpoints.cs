@@ -69,7 +69,7 @@ public static class ItemEndpoints
         {
             var item = new Item
             {
-                Brand = Clean(input.Brand), Style = Upper(input.Style), Color = Clean(input.Color),
+                Brand = await BrandNames.ResolveAsync(db, input.Brand), Style = Upper(input.Style), Color = Clean(input.Color),
                 Size = Upper(input.Size), Notes = Clean(input.Notes), OnHand = input.OnHand,
             };
             if (item.Style == "" || item.Color == "" || item.Size == "") return Bad("Style, color and size are required.");
@@ -92,7 +92,7 @@ public static class ItemEndpoints
             if (await db.Items.AnyAsync(i => i.Id != id && i.Style == style && i.Color == color && i.Size == size))
                 return Results.Problem(detail: $"{style} {color} {size} is already in the list.", statusCode: 409, title: "Duplicate");
             (item.Brand, item.Style, item.Color, item.Size, item.Needed, item.Notes) =
-                (Clean(input.Brand), style, color, size, input.Needed, Clean(input.Notes));
+                (await BrandNames.ResolveAsync(db, input.Brand), style, color, size, input.Needed, Clean(input.Notes));
             Log(item, user, StockEventKind.Edited);
             await db.SaveChangesAsync();
             return Results.Ok(item.ToDto());

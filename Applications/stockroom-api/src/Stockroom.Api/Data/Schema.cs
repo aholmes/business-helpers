@@ -10,7 +10,11 @@ public static class Schema
 {
     public static async Task EnsureAsync(StockDb db)
     {
-        if (await db.Database.EnsureCreatedAsync()) return;   // brand new: already current
+        if (await db.Database.EnsureCreatedAsync())   // brand new: already current
+        {
+            await BrandNames.SeedDefaultsAsync(db);
+            return;
+        }
 
         // v2: who did each action.
         if (!await ColumnExists(db, "Events", "By"))
@@ -34,6 +38,18 @@ public static class Schema
                     CONSTRAINT "FK_GiftCardTxns_GiftCards_GiftCardId" FOREIGN KEY ("GiftCardId") REFERENCES "GiftCards" ("Id") ON DELETE CASCADE);
                 CREATE INDEX "IX_GiftCardTxns_GiftCardId_At" ON "GiftCardTxns" ("GiftCardId", "At");
                 """);
+
+        // v4: brand aliases ("B+C" = "Bella+Canvas"), seeded with the defaults the first time.
+        if (!await TableExists(db, "BrandAliases"))
+        {
+            await db.Database.ExecuteSqlRawAsync("""
+                CREATE TABLE "BrandAliases" (
+                    "Id" INTEGER NOT NULL CONSTRAINT "PK_BrandAliases" PRIMARY KEY AUTOINCREMENT,
+                    "Alias" TEXT NOT NULL, "AliasKey" TEXT NOT NULL, "Brand" TEXT NOT NULL);
+                CREATE UNIQUE INDEX "IX_BrandAliases_AliasKey" ON "BrandAliases" ("AliasKey");
+                """);
+            await BrandNames.SeedDefaultsAsync(db);
+        }
     }
 
     static async Task<bool> TableExists(StockDb db, string table)
