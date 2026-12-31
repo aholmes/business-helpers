@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Big Frog Design Folders",
+  "version": "2.0.0",
+  "description": "Open, link or create the design folder for a CoreBridge estimate or order.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyoUTDhCQ9UTtttPXOszq7kb8bTr+kH0g0x6tvlSxBP2TsXBucXiFId78gVbHQ6TIhbd2kXCl573+U5pXb5OIt36z+FoScCGmKgKBcouHWVYDj4Ixk4PY0rhkBt93/NZccnYCGPjFOCemoSzpJhEPHfbnjmiqbYhcOkRjBjJY3oQht1KXYhxYnDZK2fKCrd5vHpn8NuvD8A9xL7SC8U4ggrGGZOhodpEFDiyfRemG8bQDRPpEPZ0iyRlSVwz6N0dTyM/ORrgeu+bEbAyvScHSS4mCtCeoF3VZyrq/fwiRg2aRtABZmlW9R3qz2TJPCAK7BZmZ+ENJ3vQmE9mUFt1enQIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://evo.corebridge.net/*"
+      ],
+      "js": [
+        "job.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

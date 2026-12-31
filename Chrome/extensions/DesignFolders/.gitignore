@@ -1,0 +1,4 @@
+host/bin/
+host/obj/
+*.pem
+__pycache__/

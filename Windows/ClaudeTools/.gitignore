@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.xlsx
+*.pdf
+order_*.json
+estimate_*.json
