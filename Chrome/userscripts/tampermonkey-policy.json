@@ -2,6 +2,12 @@
   "jsonImport": {
     "Value": [
       {
+        "hash": "1:0d9475fc3259c74fdcc995515d3dce90f45fbeb85b7fea07324f7da4de99179e",
+        "url": "https://raw.githubusercontent.com/aholmes/business-helpers/main/Chrome/userscripts/CoreBridgeDateGuard/corebridge-date-guard.tm.json",
+        "haltOnError": false,
+        "installAsSystemScripts": false
+      },
+      {
         "hash": "1:2ef06285386c030d99dd8c44b5b90692d23a46b2fe4fdc1a2632501b9446899a",
         "url": "https://raw.githubusercontent.com/aholmes/business-helpers/main/Chrome/userscripts/CoreBridgeSearchInUrl/corebridge-search-url.tm.json",
         "haltOnError": false,
